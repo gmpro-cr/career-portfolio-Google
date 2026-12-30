@@ -47,13 +47,13 @@ export const PROJECT_EXTRAS: Record<string, ProjectExtra> = {
 
 
 
-    pmInsight: "Trust architecture precedes feature architecture in regulated environments. My first assumption was that accuracy would be the adoption bottleneck. It was format familiarity. The moment we mirrored the exact Excel template analysts already submitted to credit committees, resistance dropped overnight. Second: the Karpathy-style research loop with self-scoring (stops at 85% knowledge completeness) was a PM decision as much as a technical one. It meant the AI never delivered a shallow summary when more data was findable, without running forever. Third: per-section confidence scoring (High/Medium/Low) transformed the HITL editor from a 'check everything' workflow to a 'review the uncertain sections' workflow, which cut review time sharply.",
+    pmInsight: "Trust architecture precedes feature architecture in regulated environments. My first assumption was that accuracy would matter most. Using it on my own proposals showed me that format matters just as much. Second: the Karpathy-style research loop with self-scoring (stops at 85% knowledge completeness) was a PM decision as much as a technical one. It meant the AI never delivered a shallow summary when more data was findable, without running forever. Third: per-section confidence scoring (High/Medium/Low) transformed the HITL editor from a 'check everything' workflow to a 'review the uncertain sections' workflow, which cut review time sharply.",
 
 
 
 
     metrics: [
-      { value: '–80%', label: 'CAM prep time',          sub: '4–6 hours reduced to under 1 hour per analyst per proposal' },
+      { value: '–80%', label: 'CAM prep time',          sub: '4–6 hours reduced to under 1 hour, measured on my own proposals' },
       { value: '10',   label: 'Auto-detected risk flags', sub: 'e.g. profits not backed by operating cash flow, surging leverage' },
       { value: '85%',  label: 'Research completeness threshold', sub: 'AI self-scores and keeps searching until it hits this bar' },
       { value: '3',    label: 'Confidence levels per section', sub: 'High / Medium / Low; analysts review uncertain sections only' },

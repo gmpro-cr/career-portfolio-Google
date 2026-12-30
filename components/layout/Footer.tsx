@@ -16,12 +16,13 @@ export default function Footer() {
           <div>
             <p className="font-display text-base font-medium text-ink">Gaurav Mahale</p>
             <p className="text-xs text-ink-muted mt-1.5 leading-relaxed max-w-[32ch]">
-              Product manager at Yes Bank, based in Pune. I also build AI products end to end.
+              AVP – Relationship Manager at Yes Bank, based in Pune. I also take on freelance AI projects.
             </p>
           </div>
           <div>
             <p className="text-[10px] uppercase tracking-[0.22em] text-ink-muted/70 font-semibold mb-2.5">Links</p>
             <div className="flex flex-col gap-2 text-sm text-ink-muted">
+              <a href="#services" className="hover:text-ink transition-colors">Services</a>
               <a href="#work" className="hover:text-ink transition-colors">Work</a>
               <a href="#trajectory" className="hover:text-ink transition-colors">Experience</a>
               <a href="#contact" className="hover:text-ink transition-colors">Contact</a>

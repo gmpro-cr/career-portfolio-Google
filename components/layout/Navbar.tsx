@@ -3,13 +3,14 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
 
 const navLinks = [
+  { href: '#services',   label: 'Services'   },
   { href: '#work',       label: 'Work'       },
   { href: '#trajectory', label: 'Experience' },
   { href: '#contact',    label: 'Contact'    },
 ];
 
 const EASE = 'cubic-bezier(0.32, 0.72, 0, 1)';
-const ALL_SECTIONS = ['hero', 'work', 'trajectory', 'contact'];
+const ALL_SECTIONS = ['hero', 'services', 'work', 'trajectory', 'contact'];
 
 export default function Navbar() {
   const [isOpen, setIsOpen]         = useState(false);

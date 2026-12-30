@@ -89,14 +89,19 @@ const Reveal = ({
 /* ═══════════════════════════════════════════════════════════════
    HERO — compact, conversational; entrance fades only, no scroll link
    ═══════════════════════════════════════════════════════════════ */
+const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+  e.preventDefault();
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+};
+
 function Hero() {
   return (
     /* On phones the hero is one full screen (svh, so it holds when the browser
-       bar collapses): summary and links only, with Selected work starting on
+       bar collapses): summary and links only, with Work with me starting on
        the next scroll, on phones and desktop alike. Phones fill the screen
        with type: the name stacks onto two large lines beside the picture, the
        copy steps up a size, and capped spacers share any height left over.
-       Desktop centres the block in the window. Both end on a "Selected work"
+       Desktop centres the block in the window. Both end on a "Freelance services"
        cue at the bottom of the screen. */
     <section id="hero" className="relative overflow-hidden min-h-svh flex flex-col">
       <div className="relative z-10 flex-1 flex flex-col w-full max-w-4xl mx-auto px-6 md:px-10 pt-20 pb-2 md:pt-24 md:pb-6">
@@ -117,18 +122,28 @@ function Hero() {
             </div>
           </div>
           <p className="col-span-2 md:col-span-1 mt-4 md:mt-3 text-xl md:text-lg leading-snug text-ink-muted max-w-[34ch]">
-            Product manager at Yes Bank, building LLM products.
+            I build AI agents that turn documents and calls into finished work.
           </p>
         </div>
 
         <div aria-hidden className="flex-1 min-h-5 max-h-20 md:hidden" />
         <div className="md:mt-7 max-w-xl flex flex-col gap-4 md:gap-3 text-lg md:text-base leading-[1.6] md:leading-[1.65] text-ink" style={{ opacity: 0, animation: `fadeUp 0.6s ${EASE} 0.25s forwards` }}>
           <p>
-            Nine years in banking and credit risk. I write LLM evals for finance work at Pareto.AI and have shipped seven AI products of my own, each with a plain-English report on how it works.
+            By day I'm an AVP – Relationship Manager at Yes Bank, with 9 years in banking and credit. I also evaluate LLMs on finance work at Pareto.AI, and I've shipped seven AI and learning products of my own.
           </p>
           <p>
-            Open to AI product management roles. Based in Pune, open to remote.
+            Taking on freelance projects. Based in Pune, working remotely.
           </p>
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3" style={{ opacity: 0, animation: `fadeUp 0.6s ${EASE} 0.35s forwards` }}>
+          <a href="#services" onClick={e => scrollToSection(e, 'services')} className="btn-pill inline-flex">
+            Work with me
+            <span className="btn-pill-icon"><ArrowDown size={14} weight="light" aria-hidden /></span>
+          </a>
+          <a href="#work" onClick={e => scrollToSection(e, 'work')} className="text-base md:text-sm font-medium text-ink underline decoration-hairline underline-offset-4 hover:decoration-ink transition-colors">
+            See my work
+          </a>
         </div>
 
         <div aria-hidden className="flex-1 min-h-4 max-h-24 md:hidden" />
@@ -162,12 +177,12 @@ function Hero() {
         {/* Closes the first screen and points to what is next. */}
         <div aria-hidden className="flex-1 min-h-4" />
         <a
-          href="#work"
-          onClick={e => { e.preventDefault(); document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' }); }}
+          href="#services"
+          onClick={e => scrollToSection(e, 'services')}
           className="self-start inline-flex items-center gap-2 border-t border-hairline pt-4 pb-3 w-full text-sm text-ink-muted hover:text-ink transition-colors"
           style={{ opacity: 0, animation: `fadeUp 0.6s ${EASE} 0.55s forwards` }}
         >
-          Selected work
+          Freelance services
           <ArrowDown size={14} weight="light" aria-hidden />
         </a>
       </div>
@@ -213,6 +228,64 @@ function TechStack() {
               </li>
             ))}
           </ul>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   WORK WITH ME — fixed-scope freelance offers, same row-list as the work
+   ═══════════════════════════════════════════════════════════════ */
+const SERVICES = [
+  {
+    name: 'AI Document Agent',
+    terms: 'From $400, 1 week',
+    body: 'Reads your PDFs and emails, extracts the fields you need and sends clean data to your spreadsheet after a human approves.',
+    link: 'https://contra.com/s/sXBWeNXe-ai-document-agent-pd-fs-and-emails-to-clean-data',
+  },
+  {
+    name: 'AI MVP',
+    terms: 'From $1,200, 3 weeks',
+    body: 'One core workflow, built and live.',
+    link: 'https://contra.com/s/cRBXb3F2-ai-mvp-idea-to-working-product',
+  },
+];
+
+function WorkWithMe() {
+  return (
+    <section id="services" className="relative scroll-mt-10 py-8 md:py-12">
+      <div className="max-w-4xl mx-auto px-6 md:px-10">
+        <Reveal>
+          <h2 className="font-display font-normal text-2xl text-ink tracking-tight">Work with me</h2>
+        </Reveal>
+        <Reveal>
+          <ul className="mt-6 flex flex-col">
+            {SERVICES.map(s => (
+              <li key={s.name} className="border-b border-hairline first:border-t py-6">
+                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-x-4 gap-y-1">
+                  <h3 className="font-display text-lg md:text-xl leading-snug text-ink tracking-tight">{s.name}</h3>
+                  <span className="flex-shrink-0 text-sm font-medium text-ink tabular">{s.terms}</span>
+                </div>
+                <p className="mt-2 text-sm text-ink/75 leading-relaxed max-w-[62ch]">{s.body}</p>
+                <a
+                  href={s.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${s.name}: full scope on Contra`}
+                  className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-ink underline decoration-hairline underline-offset-4 hover:decoration-ink transition-colors"
+                >
+                  Full scope on Contra
+                  <ArrowRight size={12} aria-hidden />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-base leading-relaxed text-ink max-w-xl">
+            Not sure if AI fits?{' '}
+            <a href="mailto:mahalegauravk@gmail.com" className="underline decoration-hairline underline-offset-4 hover:decoration-ink transition-colors">Email me</a>{' '}
+            one task your team repeats every week. I'll tell you honestly.
+          </p>
         </Reveal>
       </div>
     </section>
@@ -274,7 +347,7 @@ function ProjectRow({ project, delay }: { project: (typeof PROJECTS)[number]; de
 
 function SelectedWork() {
   return (
-    <section id="work" className="relative py-8 md:py-12">
+    <section id="work" className="relative scroll-mt-10 py-8 md:py-12">
       <div className="max-w-4xl mx-auto px-6 md:px-10">
         <Reveal>
           <h2 className="font-display font-normal text-2xl text-ink tracking-tight">Selected work</h2>
@@ -438,7 +511,7 @@ function Contact() {
           <div className="border-t border-hairline pt-10 md:pt-12">
             <h2 className="font-display font-normal text-2xl md:text-3xl text-ink tracking-tight">Contact</h2>
             <p className="mt-3 max-w-xl text-base leading-relaxed" style={{ color: 'rgba(26,20,16,0.78)' }}>
-              Open to AI Product Management roles. Email is the quickest way to reach me.
+              Have a project? Email is quickest. I'm also open to AI Product Management roles.
             </p>
             <a href="mailto:mahalegauravk@gmail.com" className="btn-pill mt-6 inline-flex">
               mahalegauravk@gmail.com
@@ -472,9 +545,10 @@ export default function Home() {
         {/* Phone browsers size the hero to the small viewport (toolbars shown),
             but show more once the toolbars collapse, and iOS Safari also draws
             the page behind its translucent toolbar. This band covers that
-            difference so no part of Selected work reaches the first screen.
+            difference so no part of the next section reaches the first screen.
             Zero height on desktop, where both viewports are the same. */}
         <div aria-hidden className="h-[calc(100lvh-100svh)]" />
+        <WorkWithMe />
         <SelectedWork />
         <TechStack />
         <Trajectory />

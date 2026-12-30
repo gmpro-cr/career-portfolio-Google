@@ -73,7 +73,7 @@ export const BRIEFS: Record<string, Brief> = {
       { option: 'Let the LLM read the report and calculate', chosen: false, why: 'Risk of confident but wrong numbers in a lending decision.' },
       { option: 'A research loop that keeps searching until 85% complete', chosen: true, why: 'Catches things one search misses, like court cases or promoter share pledging.' },
       { option: 'A single web search', chosen: false, why: 'Too shallow for a lending decision.' },
-      { option: 'Output in the bank\'s own Excel template', chosen: true, why: 'Analysts adopted it once the output matched what their credit committee already accepts.' },
+      { option: 'Output in the bank\'s own Excel template', chosen: true, why: 'Credit committees already work in this format, so the output needs no reformatting.' },
     ],
     northStar: { metric: 'Hours to prepare one credit memo' },
     guardrails: 'every figure traceable to the source report, and each section marked with a confidence level so reviewers check the uncertain parts.',
